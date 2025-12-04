@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Directory System - ER Diagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .table-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .table-name {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .field {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 2fr;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        
+        .field:hover {
+            background-color: #e9ecef;
+        }
+        
+        .field:last-child {
+            border-bottom: none;
+        }
+        
+        .field-name {
+            font-weight: bold;
+            color: #212529;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .field-name.primary-key {
+            color: #28a745;
+        }
+        
+        .field-type {
+            color: #6c757d;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .field-constraints {
+            color: #dc3545;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+        
+        .key-icon {
+            font-size: 1.2em;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .legend h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        .legend-color.primary {
+            background: #28a745;
+        }
+        
+        .legend-color.header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .legend-color.constraints {
+            background: #dc3545;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .info-box p {
+            color: #0d47a1;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Directory System</h1>
+        <p class="subtitle">Entity-Relationship Diagram</p>
+        
+        <div class="table-container">
+            <div class="table-name">CONTACTS</div>
+            
+            <div class="field">
+                <div class="field-name primary-key">
+                    <span class="key-icon">🔑</span>
+                    id
+                </div>
+                <div class="field-type">INT</div>
+                <div class="field-constraints">PRIMARY KEY, AUTO_INCREMENT</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-name">name</div>
+                <div class="field-type">VARCHAR(100)</div>
+                <div class="field-constraints">Contact's full name</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-name">phone</div>
+                <div class="field-type">VARCHAR(50)</div>
+                <div class="field-constraints">Contact's phone number</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-name">email</div>
+                <div class="field-type">VARCHAR(100)</div>
+                <div class="field-constraints">Contact's email address</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-name">group_name</div>
+                <div class="field-type">VARCHAR(50)</div>
+                <div class="field-constraints">Category/group (e.g., Friends, Family, Work)</div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <h3>Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color primary"></div>
+                    <span>Primary Key</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color header"></div>
+                    <span>Table Header</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color constraints"></div>
+                    <span>Constraints/Description</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <p><strong>Database Structure:</strong> This is a simple single-table database with no foreign key relationships. All contact information is stored in the <code>contacts</code> table.</p>
+        </div>
+    </div>
+</body>
+</html>
+

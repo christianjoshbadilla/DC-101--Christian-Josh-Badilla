@@ -1,0 +1,1 @@
+<?php $conn=new mysqli('localhost','root','','contact_directory'); if($conn->connect_error){die('DB Error');} ?>
